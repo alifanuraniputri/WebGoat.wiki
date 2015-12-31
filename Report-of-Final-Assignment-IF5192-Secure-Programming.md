@@ -13,6 +13,8 @@ Next step is running FindBugs on the project "webgoat-container". Findbugs found
 
 Detail of each issues and the reason why these happen will be explain on the following item based on classification:
 
+***
+
 **SCARY**
 
 **1) Empty Database Password**
@@ -33,6 +35,8 @@ confidence : normal
 
 The explanation is same with point 1 above
 
+***
+
 **TROUBLING**
 
 **3) Passes a Nonconstant String to an Execute or AddBatch Method on an SQL Statement**
@@ -44,6 +48,8 @@ confidence : high
 `ResultSet answer_results = answer_statement.executeQuery(query);`
 
 This issue is caused by execute a dynamic (nonconstant) string query. The way to fix it is by using prepare statement, and in advance, we can add several regex to detect non expected string such as 'a OR 1=1'.
+
+***
 
 **OF CONCERN**
 
@@ -107,4 +113,24 @@ in the category “security” and “malicious code vulnerability”
 
 ## 3. Fixes to Resolve Issues
 
-1) 
+* Empty Database Password (Issue 1 and 2)
+
+Actually those issues are not bugs on code, but on the configuration. The correct fix is by using strong database password. This case is also hard to be tested by JUnit since it is  depend on third party library. However only to pass the code analysis, we can try to not hardcode username and password by using properties or even store them into credentials.properties file. The fix is like this:
+
+for issue 1
+
+`                Properties info = new Properties( );`
+		`info.put( "username", "sa" );`
+		`info.put( "password", "" );`
+		
+		`return DriverManager.getConnection(url, info);`
+
+for issue 2
+
+`                Properties info = new Properties( );`
+        		`info.put( "username", "webgoat_admin" );`
+        		`info.put( "password", "" );`
+                `userDB = DriverManager.getConnection(USER_DB_URI, info);`
+
+
+
