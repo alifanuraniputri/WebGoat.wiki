@@ -115,7 +115,7 @@ The same with issue no 3, caused by execute a dynamic (nonconstant) string query
 
 To test issue 3, we can make a test code like this on ../src/test/java/org/owasp/webgoat/lessons/AbstractLessonTest.java
 
-    `@Test
+    @Test
     public void tesIsAuthorized() {
     	WebSession s = null;
     	boolean auth = lesson.isAuthorized(s, "a OR 1=1", "a OR 1=1");
@@ -126,7 +126,7 @@ To test issue 3, we can make a test code like this on ../src/test/java/org/owasp
     	
     	auth = lesson.isAuthorized(s, " ", " ");
     	assertEquals(auth, false);
-    }`
+    }
 
 However it needs WebSession that too complicated to be used on a single function. So, this test case can't be executed, and also for **Issue 7, 8, and 9**. Moreover, Issue 7, 8, and 9 using variable SQL query inside the function (not parameter)
 
@@ -140,17 +140,17 @@ Actually those issues are not bugs on code, but on the configuration. The correc
 
 for issue 1
 
-		`Properties info = new Properties( );
+		Properties info = new Properties( );
 		info.put( "username", "sa" );
 		info.put( "password", "" );
-		return DriverManager.getConnection(url, info);`
+		return DriverManager.getConnection(url, info);
 
 for issue 2                
                                 
-                `Properties info = new Properties( );
+                Properties info = new Properties( );
         	info.put( "username", "webgoat_admin" );
         	info.put( "password", "" );
-                userDB = DriverManager.getConnection(USER_DB_URI, info);`
+                userDB = DriverManager.getConnection(USER_DB_URI, info);
 
 
 ### Passes a Nonconstant String SQL Statement (Issue 3, 7, 8 and 9)
@@ -159,44 +159,44 @@ The fix generally is about creating prepare statements, except for issue 7, ther
 
 for issue 3 
 
-            `String query = "SELECT * FROM auth WHERE role = ? and functionid = ?";`
-            `try {`
+            String query = "SELECT * FROM auth WHERE role = ? and functionid = ?";
+            try {
                 
-            `PreparedStatement updateemp = WebSession.getConnection(s).prepareStatement`
-                	      `(query);`
-                	      `updateemp.setString(1,role);`
-                	      `updateemp.setString(2,functionId);`
+            PreparedStatement updateemp = WebSession.getConnection(s).prepareStatement
+                	      (query);
+                	      updateemp.setString(1,role);
+                	      updateemp.setString(2,functionId);
                 
-            `ResultSet answer_results = updateemp.executeQuery();`
-            `authorized = answer_results.first();`
+            ResultSet answer_results = updateemp.executeQuery();
+            authorized = answer_results.first();
 
 for issue 7
 
 This issue can't be solved using only prepare statement, caused the whole SQL string comes from input, so no field/attribute/column is known. 
             
 for issue 8 
-			`for (int i = 0; i < data.length; i++)`
-			`{`
-				`PreparedStatement prep = connection.prepareStatement`
-			       	      `("INSERT INTO Transactions VALUES ( ? );");`
-				`prep.setString(1,data[i]);`
-				`prep.executeQuery();`
-			`}`
+			for (int i = 0; i < data.length; i++)
+			{
+				PreparedStatement prep = connection.prepareStatement
+			       	      `("INSERT INTO Transactions VALUES ( ? );");
+				prep.setString(1,data[i]);
+				prep.executeQuery();
+			}
 
 for issue 9
 
-            `private final String QUERY_TABLE_COUNT = "SELECT count(id) AS count FROM ?;";`
+            private final String QUERY_TABLE_COUNT = "SELECT count(id) AS count FROM ?;";
 
-            `...`
+            ...
 
-            `PreparedStatement prep = userDB.prepareStatement(QUERY_TABLE_COUNT);`
-            `prep.setString(1, tableName);`
-            `ResultSet countResult = prep.executeQuery();`
-            `if (countResult.next()) {`
-                `count = countResult.getInt("count");`
-            `}`
-            `countResult.close();`
-            `prep.close();`
+            PreparedStatement prep = userDB.prepareStatement(QUERY_TABLE_COUNT);
+            prep.setString(1, tableName);
+            ResultSet countResult = prep.executeQuery();
+            if (countResult.next()) {
+                count = countResult.getInt("count");
+            }
+            countResult.close();
+            prep.close();
 
 ### Field Issues (Issue 4, 5, and 6)
 
