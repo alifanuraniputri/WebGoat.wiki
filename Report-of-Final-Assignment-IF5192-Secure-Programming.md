@@ -119,8 +119,10 @@ Actually those issues are not bugs on code, but on the configuration. The correc
 
 for issue 1
 
-`                Properties info = new Properties( );`
+		`Properties info = new Properties( );`
+
 		`info.put( "username", "sa" );`
+
 		`info.put( "password", "" );`
 		
 		`return DriverManager.getConnection(url, info);`
