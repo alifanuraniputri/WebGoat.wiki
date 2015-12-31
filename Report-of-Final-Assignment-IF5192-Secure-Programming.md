@@ -9,7 +9,7 @@ This code analysis is done using FindBugs. Other environment used are Java JDK 1
 
 Next step is running FindBugs on the project "webgoat-container". Findbugs founds 9 issues, and this number is the maximum bugs compare to other setting (default setting are 3 issues). The issues found can be seen on Image 1.2
 
-![Image 1.2](https://github.com/alifanuraniputri/WebGoat/blob/master/screenshots/setting.PNG)
+![Image 1.2](https://github.com/alifanuraniputri/WebGoat/blob/master/screenshots/bugs.PNG)
 
 Detail of each issues and the reason why these happen will be explain on the following item based on classification:
 
@@ -113,7 +113,7 @@ in the category “security” and “malicious code vulnerability”
 
 ## 3. Fixes to Resolve Issues
 
-* **Empty Database Password (Issue 1 and 2)**
+### Empty Database Password (Issue 1 and 2)
 
 Actually those issues are not bugs on code, but on the configuration. The correct fix is by using strong database password. This case is also hard to be tested by JUnit since it is  depend on third party library. However only to pass the code analysis, we can try to not hardcode username and password by using properties or even store them into credentials.properties file. The fix is like this:
 
@@ -132,9 +132,9 @@ for issue 2
                 `userDB = DriverManager.getConnection(USER_DB_URI, info);`
 
 
-* ** Passes a Nonconstant String SQL Statement (Issue 3, 7, 8 and 9)**
+### Passes a Nonconstant String SQL Statement (Issue 3, 7, 8 and 9)
 
-The fix generally is about creating prepare statements.
+The fix generally is about creating prepare statements, except for issue 7, there is something different.
 
 for issue 3 
 
@@ -149,3 +149,50 @@ for issue 3
             `ResultSet answer_results = updateemp.executeQuery();`
             `authorized = answer_results.first();`
 
+for issue 7
+
+This issue can't be solved using only prepare statement, caused the whole SQL string comes from input, so no field/attribute/column is known. 
+            
+for issue 8 
+			`for (int i = 0; i < data.length; i++)`
+			`{`
+				`PreparedStatement prep = connection.prepareStatement`
+			       	      `("INSERT INTO Transactions VALUES ( ? );");`
+				`prep.setString(1,data[i]);`
+				`prep.executeQuery();`
+			`}`
+
+for issue 9
+
+            `private final String QUERY_TABLE_COUNT = "SELECT count(id) AS count FROM ?;";`
+
+            `...`
+
+            `PreparedStatement prep = userDB.prepareStatement(QUERY_TABLE_COUNT);`
+            `prep.setString(1, tableName);`
+            `ResultSet countResult = prep.executeQuery();`
+            `if (countResult.next()) {`
+                `count = countResult.getInt("count");`
+            `}`
+            `countResult.close();`
+            `prep.close();`
+
+### Field Issues (Issue 4, 5, and 6)
+
+for issue 4
+
+    `private final static String PROPERTIES_FILENAME = HammerHead.propertiesPath;`
+
+Compare with other issues, like Findbugs doesn't allow (warning) a non-final static method. In this case, actuallu it's decalred on final static, but it is assigned by other class field, which is not final. Using static like this is not safe by default, but not too danger. There is no way found to fix this issue except avoiding all static variable, then **using getter only**.
+
+for issue 5
+
+    `protected static SimpleDateFormat httpDateFormat;`
+
+Same with issue 4, it should be a non-static variable, and other classes can access it using getter. 
+
+for issue 6
+
+    **public static int MAIN_SIZE = 375;**
+
+Same with issue 4 adn 5, it should be a non-static variable, and other classes can access it using getter. 
