@@ -15,7 +15,7 @@ Detail of each issues and the reason why these happen will be explain on the fol
 
 **SCARY**
 
-1) Empty Database Password
+**1) Empty Database Password**
 
 location : (../src/main/java/org/owasp/webgoat/session/DatabaseUtilities.java:134)
 confidence : normal
@@ -24,7 +24,7 @@ confidence : normal
 
 This issue is caused by calling database connection with blank password. It is an alert for unsecured database used by the program. However it is a configuration flaw, so we can fix with database password change, not by fixing the code.
 
-2) Empty Database Password
+**2) Empty Database Password**
 
 location : (../src/main/java/org/owasp/webgoat/session/UserDatabase.java:51)
 confidence : normal
@@ -35,7 +35,7 @@ The explanation is same with point 1 above
 
 **TROUBLING**
 
-3) Passes a Nonconstant String to an Execute or AddBatch Method on an SQL Statement
+**3) Passes a Nonconstant String to an Execute or AddBatch Method on an SQL Statement**
 
 locations : (../src/main/java/org/owasp/webgoat/lessons/AbstractLesson.java:731)
 confidence : high
@@ -47,7 +47,7 @@ This issue is caused by execute a dynamic (nonconstant) string query. The way to
 
 **OF CONCERN**
 
-4) Field isn't final and can't be protected from malicious code
+**4) Field isn't final and can't be protected from malicious code**
 
 location : (../src/main/java/org/owasp/webgoat/session/Course.java:7)
 confidence : normal
@@ -56,7 +56,7 @@ confidence : normal
 
 This issue is caused by declaring a final string, but assign it with a static non-final string (HammerHead.propertiesPath). It can be danger if the value changed by malicious code or accident. Findbugs tells how to fix this issues is by creating package protected.
 
-5) Field should be package protected
+**5) Field should be package protected**
 
 location : (../src/main/java/org/owasp/webgoat/HammerHead.java:78)
 confidence : normal
@@ -65,7 +65,7 @@ confidence : normal
 
 Actually this issues is same with issue no 4. A mutable static variable could be danger by malicious code or accident. The way to fix is also by adding package protected.
 
-6) Field isn't final but should be
+**6) Field isn't final but should be**
 
 location : (../src/main/java/org/owasp/webgoat/session/Screen.java:53)
 confidence : low
@@ -74,7 +74,7 @@ confidence : low
 
 This issue is caused by a public static variable, but not a final. So, this variable can be change by malicious code or accident too. To fix it, the variable should be final.
 
-7) Passes a Nonconstant String to an Execute or AddBatch Method on an SQL Statement
+**7) Passes a Nonconstant String to an Execute or AddBatch Method on an SQL Statement**
 
 location : (src/main/java/org/owasp/webgoat/lessons/admin/ViewDatabase.java:82)
 confidence : low
@@ -83,7 +83,7 @@ confidence : low
 
 The same with issue no 3, caused by execute a dynamic (nonconstant) string query. 
 
-8) Passes a Nonconstant String to an Execute or AddBatch Method on an SQL Statement
+**8) Passes a Nonconstant String to an Execute or AddBatch Method on an SQL Statement**
 
 location : (../src/main/java/org/owasp/webgoat/session/CreateDB.java:998 )
 confidence : low
@@ -92,7 +92,7 @@ confidence : low
 
 The same with issue no 3, caused by execute a dynamic (nonconstant) string query, although this case is not dangerous since variable on the query is declared inside the function, not from user input or other.
 
-9) Passes a Nonconstant String to an Execute or AddBatch Method on an SQL Statement
+**9) Passes a Nonconstant String to an Execute or AddBatch Method on an SQL Statement**
 
 location : (../src/main/java/org/owasp/webgoat/session/UserDatabase.java:90 )
 confidence : low
