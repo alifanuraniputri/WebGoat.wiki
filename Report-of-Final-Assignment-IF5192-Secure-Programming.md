@@ -113,7 +113,7 @@ in the category “security” and “malicious code vulnerability”
 
 ## 3. Fixes to Resolve Issues
 
-* Empty Database Password (Issue 1 and 2)
+* **Empty Database Password (Issue 1 and 2)**
 
 Actually those issues are not bugs on code, but on the configuration. The correct fix is by using strong database password. This case is also hard to be tested by JUnit since it is  depend on third party library. However only to pass the code analysis, we can try to not hardcode username and password by using properties or even store them into credentials.properties file. The fix is like this:
 
@@ -124,10 +124,28 @@ for issue 1
 		`info.put( "password", "" );`	
 		`return DriverManager.getConnection(url, info);`
 
-for issue 2
-
+for issue 2                
+                                
                 `Properties info = new Properties( );`
         	`info.put( "username", "webgoat_admin" );`
         	`info.put( "password", "" );`
                 `userDB = DriverManager.getConnection(USER_DB_URI, info);`
+
+
+* ** Passes a Nonconstant String SQL Statement (Issue 3, 7, 8 and 9)**
+
+The fix generally is about creating prepare statements.
+
+for issue 3 
+
+            `String query = "SELECT * FROM auth WHERE role = ? and functionid = ?";`
+            `try {`
+                
+            `PreparedStatement updateemp = WebSession.getConnection(s).prepareStatement`
+                	      `(query);`
+                	      `updateemp.setString(1,role);`
+                	      `updateemp.setString(2,functionId);`
+                
+            `ResultSet answer_results = updateemp.executeQuery();`
+            `authorized = answer_results.first();`
 
