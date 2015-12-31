@@ -5,11 +5,11 @@ Alifa Nurani Putri - 23515071
 
 This code analysis is done using FindBugs. Other environment used are Java JDK 1.7, Maven 3.0.5, and Eclipse Mars. Before doing code analysis, first step is customizing FindBugs on Eclipse. The "minimum rank to report" is set to be 20, the "minimum confidence to report" is set to be Low, and "bug categories" checked are only "Security" and “Malicious Code Vulnerability". The setting screenshot is on Image 1.1.
 
-IMAGE 1.1 setting
+![Image 1.1](https://github.com/alifanuraniputri/WebGoat/blob/master/screenshots/setting.PNG)
 
 Next step is running FindBugs on the project "webgoat-container". Findbugs founds 9 issues, and this number is the maximum bugs compare to other setting (default setting are 3 issues). The issues found can be seen on Image 1.2
 
-IMAGE 1.2 Bugs
+![Image 1.2](https://github.com/alifanuraniputri/WebGoat/blob/master/screenshots/setting.PNG)
 
 Detail of each issues and the reason why these happen will be explain on the following item based on classification:
 
@@ -106,3 +106,5 @@ The same with issue no 3, caused by execute a dynamic (nonconstant) string query
 in the category “security” and “malicious code vulnerability”
 
 ## 3. Fixes to Resolve Issues
+
+1) 
