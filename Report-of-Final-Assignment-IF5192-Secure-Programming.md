@@ -15,54 +15,91 @@ Detail of each issues and the reason why these happen will be explain on the fol
 
 **SCARY**
 
-**1) Empty Database Password**
+1) Empty Database Password
 
 location : (../src/main/java/org/owasp/webgoat/session/DatabaseUtilities.java:134)
 confidence : normal
 
-**2) Empty Database Password**
+`return DriverManager.getConnection(url, "sa", "");`
+
+This issue is caused by calling database connection with blank password. It is an alert for unsecured database used by the program. However it is a configuration flaw, so we can fix with database password change, not by fixing the code.
+
+2) Empty Database Password
 
 location : (../src/main/java/org/owasp/webgoat/session/UserDatabase.java:51)
 confidence : normal
 
+`userDB = DriverManager.getConnection(USER_DB_URI, "webgoat_admin", "");`
+
+The explanation is same with point 1 above
+
 **TROUBLING**
 
-**1) Passes a Nonconstant String to an Execute or AddBatch Method on an SQL Statement**
+3) Passes a Nonconstant String to an Execute or AddBatch Method on an SQL Statement
 
 locations : (../src/main/java/org/owasp/webgoat/lessons/AbstractLesson.java:731)
 confidence : high
 
+`String query = "SELECT * FROM auth WHERE role = '" + role + "' and functionid = '" + functionId + "'";`
+`ResultSet answer_results = answer_statement.executeQuery(query);`
+
+This issue is caused by execute a dynamic (nonconstant) string query. The way to fix it is by using prepare statement, and in advance, we can add several regex to detect non expected string such as 'a OR 1=1'.
+
 **OF CONCERN**
 
-**1) Field isn't final and can't be protected from malicious code**
+4) Field isn't final and can't be protected from malicious code
 
 location : (../src/main/java/org/owasp/webgoat/session/Course.java:7)
 confidence : normal
 
-**2) Field should be package protected**
+`private final static String PROPERTIES_FILENAME = HammerHead.propertiesPath;`
+
+This issue is caused by declaring a final string, but assign it with a static non-final string (HammerHead.propertiesPath). It can be danger if the value changed by malicious code or accident. Findbugs tells how to fix this issues is by creating package protected.
+
+5) Field should be package protected
 
 location : (../src/main/java/org/owasp/webgoat/HammerHead.java:78)
 confidence : normal
 
-**3) Field isn't final but should be**
+`protected static SimpleDateFormat httpDateFormat;`
+
+Actually this issues is same with issue no 4. A mutable static variable could be danger by malicious code or accident. The way to fix is also by adding package protected.
+
+6) Field isn't final but should be
 
 location : (../src/main/java/org/owasp/webgoat/session/Screen.java:53)
 confidence : low
 
-**4) Passes a Nonconstant String to an Execute or AddBatch Method on an SQL Statement**
+`public static int MAIN_SIZE = 375;`
+
+This issue is caused by a public static variable, but not a final. So, this variable can be change by malicious code or accident too. To fix it, the variable should be final.
+
+7) Passes a Nonconstant String to an Execute or AddBatch Method on an SQL Statement
 
 location : (src/main/java/org/owasp/webgoat/lessons/admin/ViewDatabase.java:82)
 confidence : low
 
-**5) Passes a Nonconstant String to an Execute or AddBatch Method on an SQL Statement**
+`ResultSet results = statement.executeQuery(sqlStatement.toString());`
+
+The same with issue no 3, caused by execute a dynamic (nonconstant) string query. 
+
+8) Passes a Nonconstant String to an Execute or AddBatch Method on an SQL Statement
 
 location : (../src/main/java/org/owasp/webgoat/session/CreateDB.java:998 )
 confidence : low
 
-**6) Passes a Nonconstant String to an Execute or AddBatch Method on an SQL Statement**
+`statement.executeUpdate("INSERT INTO Transactions VALUES (" + data[i] + ");");`
+
+The same with issue no 3, caused by execute a dynamic (nonconstant) string query, although this case is not dangerous since variable on the query is declared inside the function, not from user input or other.
+
+9) Passes a Nonconstant String to an Execute or AddBatch Method on an SQL Statement
 
 location : (../src/main/java/org/owasp/webgoat/session/UserDatabase.java:90 )
 confidence : low
+
+`ResultSet countResult = statement.executeQuery(QUERY_TABLE_COUNT.replace("table", tableName));`
+
+The same with issue no 3, caused by execute a dynamic (nonconstant) string query. 
 
 ## 2. Test Cases to Test Issues
 
