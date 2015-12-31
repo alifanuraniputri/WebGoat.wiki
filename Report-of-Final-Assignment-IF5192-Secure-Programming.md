@@ -109,7 +109,28 @@ The same with issue no 3, caused by execute a dynamic (nonconstant) string query
 
 ## 2. Test Cases to Test Issues
 
-in the category “security” and “malicious code vulnerability”
+* **Issue 1** and **Issue 2** is configurations problem and also using third party, so there is no way to create JUnit testing for them.
+
+* **Issue 3**
+
+To test issue 3, we can make a test code like this on ../src/test/java/org/owasp/webgoat/lessons/AbstractLessonTest.java
+
+    `@Test`
+    `public void tesIsAuthorized() {`
+    	`WebSession s = null;`
+    	`boolean auth = lesson.isAuthorized(s, "a OR 1=1", "a OR 1=1");`
+    	`assertEquals(auth, false);`
+
+    	`auth = lesson.isAuthorized(s, "", "");`
+    	`assertEquals(auth, false);`
+    	
+    	`auth = lesson.isAuthorized(s, " ", " ");`
+    	`assertEquals(auth, false);`
+    `}`
+
+However it needs WebSession that too complicated to be used on a single function. So, this test case can't be executed, and also for **Issue 7, 8, and 9**. Moreover, Issue 7, 8, and 9 using variable SQL query inside the function (not parameter)
+
+* **Issue 4, 5, and 6** are about static fields, it cannot be tested by JUnit too.
 
 ## 3. Fixes to Resolve Issues
 
