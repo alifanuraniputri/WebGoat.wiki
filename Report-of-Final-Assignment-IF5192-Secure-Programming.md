@@ -120,19 +120,14 @@ Actually those issues are not bugs on code, but on the configuration. The correc
 for issue 1
 
 		`Properties info = new Properties( );`
-
 		`info.put( "username", "sa" );`
-
-		`info.put( "password", "" );`
-		
+		`info.put( "password", "" );`	
 		`return DriverManager.getConnection(url, info);`
 
 for issue 2
 
-`                Properties info = new Properties( );`
-        		`info.put( "username", "webgoat_admin" );`
-        		`info.put( "password", "" );`
+                `Properties info = new Properties( );`
+        	`info.put( "username", "webgoat_admin" );`
+        	`info.put( "password", "" );`
                 `userDB = DriverManager.getConnection(USER_DB_URI, info);`
-
-
 
