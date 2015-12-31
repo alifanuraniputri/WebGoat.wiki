@@ -115,18 +115,18 @@ The same with issue no 3, caused by execute a dynamic (nonconstant) string query
 
 To test issue 3, we can make a test code like this on ../src/test/java/org/owasp/webgoat/lessons/AbstractLessonTest.java
 
-    `@Test`
-    `public void tesIsAuthorized() {`
-    	`WebSession s = null;`
-    	`boolean auth = lesson.isAuthorized(s, "a OR 1=1", "a OR 1=1");`
-    	`assertEquals(auth, false);`
+    `@Test
+    public void tesIsAuthorized() {
+    	WebSession s = null;
+    	boolean auth = lesson.isAuthorized(s, "a OR 1=1", "a OR 1=1");
+    	assertEquals(auth, false);
 
-    	`auth = lesson.isAuthorized(s, "", "");`
-    	`assertEquals(auth, false);`
+    	auth = lesson.isAuthorized(s, "", "");
+    	assertEquals(auth, false);
     	
-    	`auth = lesson.isAuthorized(s, " ", " ");`
-    	`assertEquals(auth, false);`
-    `}`
+    	auth = lesson.isAuthorized(s, " ", " ");
+    	assertEquals(auth, false);
+    }`
 
 However it needs WebSession that too complicated to be used on a single function. So, this test case can't be executed, and also for **Issue 7, 8, and 9**. Moreover, Issue 7, 8, and 9 using variable SQL query inside the function (not parameter)
 
@@ -140,17 +140,17 @@ Actually those issues are not bugs on code, but on the configuration. The correc
 
 for issue 1
 
-		`Properties info = new Properties( );`
-		`info.put( "username", "sa" );`
-		`info.put( "password", "" );`	
-		`return DriverManager.getConnection(url, info);`
+		`Properties info = new Properties( );
+		info.put( "username", "sa" );
+		info.put( "password", "" );
+		return DriverManager.getConnection(url, info);`
 
 for issue 2                
                                 
-                `Properties info = new Properties( );`
-        	`info.put( "username", "webgoat_admin" );`
-        	`info.put( "password", "" );`
-                `userDB = DriverManager.getConnection(USER_DB_URI, info);`
+                `Properties info = new Properties( );
+        	info.put( "username", "webgoat_admin" );
+        	info.put( "password", "" );
+                userDB = DriverManager.getConnection(USER_DB_URI, info);`
 
 
 ### Passes a Nonconstant String SQL Statement (Issue 3, 7, 8 and 9)
